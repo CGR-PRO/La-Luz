@@ -1,0 +1,287 @@
+/* =====================================================================
+   LA LUZ — admin.css  (estilização exclusiva do painel administrativo)
+   =====================================================================
+   Todas as regras estão sob .painel e usam o prefixo adm-.
+   Este arquivo não afeta a loja pública (style.css), e vice-versa.
+
+   Índice
+     1. Tokens
+     2. Base
+     3. Layout (menu lateral, conteúdo, barra móvel)
+     4. Tipografia e utilitários
+     5. Botões, campos, interruptores
+     6. Cartões, indicadores e listas
+     7. Tabelas e selos de status
+     8. Formulários e fotografias
+     9. Gráfico de vendas
+    10. Pedidos (linhas, totais, linha do tempo)
+    11. Login e 404
+    12. Responsividade
+   ===================================================================== */
+
+/* 1. TOKENS ----------------------------------------------------------- */
+.painel {
+  --bg: #0b0b0c;
+  --panel: #111113;
+  --card: #151517;
+  --line: #26262a;
+  --line-strong: #3a3a40;
+  --gold: #c6a15b;
+  --gold-light: #dcc08a;
+  --text: #f4ede0;
+  --muted: #b3a68b;
+  --ivory: #faf8f4;
+  --green: #7fd3a8;
+  --red: #f0a3a3;
+  --blue: #8cc8f0;
+  --serif: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+  --sans: var(--font-sans), 'Jost', system-ui, sans-serif;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(.painel) { margin: 0; background: #0b0b0c; color-scheme: dark; }
+
+/* 2. BASE ------------------------------------------------------------- */
+.painel *, .painel *::before, .painel *::after { box-sizing: border-box; }
+.painel a { color: inherit; text-decoration: none; }
+.painel button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.painel button:disabled { cursor: not-allowed; opacity: 0.5; }
+.painel h1, .painel h2, .painel h3, .painel p, .painel ul, .painel ol, .painel dl, .painel dd { margin: 0; padding: 0; }
+.painel ul, .painel ol { list-style: none; }
+.painel :focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+/* 3. LAYOUT ----------------------------------------------------------- */
+.painel .adm-layout { min-height: 100vh; }
+.painel .adm-sidebar { display: none; }
+.painel .adm-content { min-width: 0; padding: 2rem 1.25rem 3rem; }
+.painel .adm-mobilebar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+.painel .adm-burger { display: flex; flex-direction: column; gap: 5px; padding: 6px; }
+.painel .adm-burger span { display: block; width: 20px; height: 1px; background: var(--text); }
+.painel .adm-mobilemenu { padding: 0.75rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+.painel .adm-mobilemenu__foot { padding: 0.75rem 1rem 0.25rem; }
+.painel .adm-sidebar__brand { padding: 2rem 1.5rem; text-align: center; }
+.painel .adm-sidebar__brand .adm-eyebrow { margin-top: 0.75rem; font-size: 9px; }
+.painel .adm-sidebar__nav { flex: 1; padding: 0 0.75rem; overflow-y: auto; }
+.painel .adm-sidebar__foot { padding: 1.25rem; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.painel .adm-sidebar__foot .adm-row { margin-top: 0.75rem; gap: 1rem; }
+.painel .adm-nav { display: flex; flex-direction: column; gap: 2px; }
+.painel .adm-nav__link { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-left: 2px solid transparent; color: var(--muted); transition: background 0.2s, color 0.2s; }
+.painel .adm-nav__link:hover { background: var(--card); color: var(--ivory); }
+.painel .adm-nav__link.is-active { border-left-color: var(--gold); background: #1b1b1e; color: var(--ivory); }
+.painel .adm-pill { min-width: 1.4rem; padding: 0 0.45rem; border-radius: 999px; background: var(--gold); color: var(--bg); font-size: 10px; text-align: center; }
+.painel .adm-pill--alert { background: var(--red); }
+.painel .adm-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.painel .adm-logo__name { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; letter-spacing: 0.45em; margin-right: -0.45em; color: var(--ivory); }
+.painel .adm-logo__tag { margin-top: 0.25rem; margin-right: -0.6em; font-size: 8px; text-transform: uppercase; letter-spacing: 0.6em; color: var(--gold); }
+
+/* 4. TIPOGRAFIA E UTILITÁRIOS ---------------------------------------- */
+.painel .adm-head { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.painel .adm-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.painel .adm-title { font-family: var(--serif); font-size: 2.4rem; font-weight: 300; line-height: 1.1; color: var(--ivory); margin-bottom: 0.4rem; }
+.painel .adm-h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ivory); margin-bottom: 1rem; }
+.painel .adm-eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); }
+.painel .adm-muted { color: var(--muted); }
+.painel .adm-small { font-size: 12px; }
+.painel .adm-strong { color: var(--ivory); font-weight: 400; }
+.painel a.adm-strong:hover { color: var(--gold); }
+.painel .adm-gold { color: var(--gold); }
+.painel .adm-red { color: var(--red); }
+.painel .adm-green { color: var(--green); }
+.painel .adm-upper { text-transform: uppercase; }
+.painel .adm-mono { font-family: ui-monospace, monospace; font-size: 12px; }
+.painel .adm-pre { white-space: pre-line; }
+.painel .adm-right { text-align: right; }
+.painel .adm-strike { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+.painel .adm-underline { text-decoration: underline; }
+.painel .adm-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.painel .adm-big { font-family: var(--serif); font-size: 1.6rem; }
+.painel .adm-method { margin-right: 0.5rem; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.painel .adm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.painel .adm-stack > * + * { margin-top: 2rem; }
+.painel .adm-stack-sm > * + * { margin-top: 0.75rem; }
+.painel .adm-section { margin-top: 2rem; }
+.painel .adm-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+.painel .adm-section-head .adm-h2 { margin: 0; }
+.painel .adm-split { display: grid; gap: 2rem; margin-top: 2rem; }
+.painel .adm-mt { margin-top: 1.5rem; }
+.painel .adm-mt-xs { margin-top: 0.4rem; }
+.painel .adm-mt-lg { margin-top: 3rem; }
+.painel .adm-mb { margin-bottom: 1.5rem; }
+.painel .adm-ml { margin-left: 0.5rem; }
+.painel .adm-align-end { display: flex; align-items: flex-end; padding-bottom: 0.75rem; }
+.painel .adm-link { font-size: 12px; color: var(--muted); }
+.painel .adm-link:hover { color: var(--gold); }
+.painel .adm-link.adm-gold { color: var(--gold); }
+.painel .adm-notice { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgba(198, 161, 91, 0.5); background: rgba(198, 161, 91, 0.06); color: var(--text); }
+.painel .adm-msg { font-size: 13px; }
+.painel .adm-msg--ok { color: var(--green); }
+.painel .adm-msg--error { color: var(--red); }
+.painel .adm-banner { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border: 1px solid rgba(127, 211, 168, 0.4); background: rgba(127, 211, 168, 0.05); }
+.painel .adm-empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }
+.painel .adm-pager { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+
+/* 5. BOTÕES, CAMPOS, INTERRUPTORES ----------------------------------- */
+.painel .adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.25rem; border: 1px solid transparent; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; white-space: nowrap; transition: all 0.3s; }
+.painel .adm-btn--gold { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.painel .adm-btn--gold:hover:not(:disabled) { background: var(--gold-light); border-color: var(--gold-light); }
+.painel .adm-btn--outline { border-color: rgba(198, 161, 91, 0.6); color: var(--gold); }
+.painel .adm-btn--outline:hover:not(:disabled) { background: var(--gold); color: var(--bg); }
+.painel .adm-btn--danger { border-color: rgba(240, 163, 163, 0.5); color: var(--red); }
+.painel .adm-btn--danger:hover:not(:disabled) { background: rgba(240, 163, 163, 0.1); }
+.painel .adm-btn--sm { padding: 0.45rem 0.8rem; font-size: 10px; }
+.painel .adm-btn--block { width: 100%; }
+.painel .adm-label { display: block; margin-bottom: 0.4rem; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); }
+.painel .adm-input { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ivory); font: inherit; outline: none; transition: border-color 0.2s; }
+.painel .adm-input:focus { border-color: rgba(198, 161, 91, 0.7); }
+.painel .adm-input::placeholder { color: rgba(179, 166, 139, 0.5); }
+.painel textarea.adm-input { resize: vertical; }
+.painel .adm-input--inline { max-width: 20rem; }
+.painel .adm-input--select { max-width: 14rem; }
+.painel .adm-input--xs { width: auto; padding: 0.4rem 0.5rem; font-size: 12px; }
+.painel .adm-w-qty { width: 4.5rem; }
+.painel .adm-w-note { width: 9rem; }
+.painel .adm-check { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; color: var(--text); }
+.painel .adm-check input { width: 16px; height: 16px; accent-color: var(--gold); }
+.painel .adm-file { display: block; margin-top: 1rem; color: var(--text); font-size: 13px; }
+.painel .adm-file::file-selector-button { margin-right: 1rem; padding: 0.5rem 1rem; border: 1px solid rgba(198, 161, 91, 0.6); background: transparent; color: var(--gold); font: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; cursor: pointer; }
+.painel .adm-switch { position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--line-strong); transition: background 0.2s; }
+.painel .adm-switch span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--ivory); transition: left 0.2s; }
+.painel .adm-switch.is-on { background: var(--gold); }
+.painel .adm-switch.is-on span { left: 18px; }
+.painel .adm-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.painel .adm-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.painel .adm-tab { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
+.painel .adm-tab:hover { color: var(--ivory); }
+.painel .adm-tab.is-active { border-color: var(--gold); color: var(--gold); }
+
+/* 6. CARTÕES, INDICADORES E LISTAS ----------------------------------- */
+.painel .adm-card { border: 1px solid var(--line); background: var(--card); padding: 1.5rem; }
+.painel .adm-stats { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.painel .adm-stat { height: 100%; padding: 1.5rem; border: 1px solid var(--line); background: var(--card); transition: border-color 0.3s; }
+.painel .adm-stat-link:hover .adm-stat { border-color: rgba(198, 161, 91, 0.45); }
+.painel .adm-stat__label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--muted); }
+.painel .adm-stat__value { margin-top: 0.75rem; font-family: var(--serif); font-size: 2rem; color: var(--ivory); line-height: 1.1; }
+.painel .adm-stat__hint { margin-top: 0.3rem; font-size: 12px; color: var(--muted); }
+.painel .adm-stat--actions { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+.painel .adm-list { padding: 0; }
+.painel .adm-list__row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.8rem 1rem; }
+.painel .adm-list__row + .adm-list__row { border-top: 1px solid var(--line); }
+.painel a.adm-list__row:hover { background: #1b1b1e; }
+.painel .adm-list__empty { padding: 1.5rem 1rem; color: var(--muted); }
+
+/* 7. TABELAS E SELOS ------------------------------------------------- */
+.painel .adm-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--card); }
+.painel .adm-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+.painel .adm-table th { padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); white-space: nowrap; }
+.painel .adm-table td { padding: 0.8rem 1rem; vertical-align: middle; }
+.painel .adm-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.painel .adm-table tbody tr:hover { background: rgba(27, 27, 30, 0.6); }
+.painel .adm-table tr.adm-top td { vertical-align: top; }
+.painel .adm-prod { display: flex; align-items: center; gap: 0.75rem; }
+.painel .adm-thumb { position: relative; width: 44px; height: 56px; flex-shrink: 0; overflow: hidden; background: #1b1b1e; }
+.painel .adm-cover { object-fit: cover; }
+.painel .adm-badge { display: inline-block; padding: 0.25rem 0.6rem; border: 1px solid; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
+.painel .adm-badge--aguardando_pagamento { border-color: rgba(179, 166, 139, 0.45); color: var(--muted); }
+.painel .adm-badge--pagamento_aprovado, .painel .adm-badge--ok { border-color: rgba(127, 211, 168, 0.5); color: var(--green); }
+.painel .adm-badge--em_preparacao, .painel .adm-badge--wait { border-color: rgba(198, 161, 91, 0.6); color: var(--gold); }
+.painel .adm-badge--enviado { border-color: rgba(140, 200, 240, 0.5); color: var(--blue); }
+.painel .adm-badge--entregue { border-color: rgba(127, 211, 168, 0.5); color: #b8ecd0; }
+.painel .adm-badge--cancelado, .painel .adm-badge--bad { border-color: rgba(240, 163, 163, 0.5); color: var(--red); }
+
+/* 8. FORMULÁRIOS E FOTOGRAFIAS --------------------------------------- */
+.painel .adm-form > * + * { margin-top: 2rem; }
+.painel .adm-form--tight > * + * { margin-top: 1rem; }
+.painel .adm-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+.painel .adm-grid > .adm-h2 { margin-bottom: 0; }
+.painel .adm-col-full { grid-column: 1 / -1; }
+.painel .adm-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 2rem -1.25rem 0; padding: 1rem 1.25rem; border-top: 1px solid var(--line); background: rgba(11, 11, 12, 0.95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.painel .adm-previews { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.painel .adm-previews img { width: 96px; height: 112px; object-fit: cover; }
+.painel .adm-images { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.painel .adm-images.is-busy { opacity: 0.6; pointer-events: none; }
+.painel .adm-image { padding: 0; overflow: hidden; }
+.painel .adm-image__media { position: relative; aspect-ratio: 4 / 5; }
+.painel .adm-image__main { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.15rem 0.5rem; background: var(--gold); color: var(--bg); font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; }
+.painel .adm-image__actions { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.75rem; font-size: 11px; color: var(--muted); }
+.painel .adm-image__actions button:hover, .painel .adm-image__actions label:hover { color: var(--gold); }
+.painel .adm-image__actions label { cursor: pointer; }
+.painel .adm-imginput { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; }
+.painel .adm-imginput__preview, .painel .adm-imginput__empty { position: relative; width: 12rem; height: 7rem; overflow: hidden; border: 1px solid var(--line-strong); }
+.painel .adm-imginput__empty { display: grid; place-items: center; border-style: dashed; font-size: 12px; color: var(--muted); }
+.painel .adm-imginput .adm-file { margin-top: 0; }
+.painel .adm-stockform { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.painel .adm-stockform__msg { width: 100%; }
+
+/* 9. GRÁFICO DE VENDAS ----------------------------------------------- */
+.painel .adm-chart__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
+.painel .adm-chart__total { margin-top: 0.25rem; font-family: var(--serif); font-size: 1.6rem; color: var(--ivory); }
+.painel .adm-chart__hover { font-size: 13px; color: var(--text); }
+.painel .adm-chart__svg { display: block; width: 100%; height: 14rem; }
+.painel .adm-chart__grid { stroke: var(--line); stroke-dasharray: 2 4; }
+.painel .adm-chart__bar { fill: var(--gold); transition: opacity 0.2s, fill 0.2s; }
+.painel .adm-chart__bar.is-hover { fill: var(--gold-light); }
+.painel .adm-chart__bar.is-dim { opacity: 0.55; }
+.painel .adm-chart__label { font-size: 11px; fill: var(--muted); }
+
+/* 10. PEDIDOS -------------------------------------------------------- */
+.painel .adm-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; }
+.painel .adm-lines li + li { border-top: 1px solid var(--line); }
+.painel .adm-totals { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.painel .adm-totals > div { display: flex; justify-content: space-between; padding: 0.2rem 0; }
+.painel .adm-totals dt { color: var(--muted); }
+.painel .adm-totals__grand { padding-top: 0.6rem !important; align-items: baseline; }
+.painel .adm-totals__grand dt { color: var(--ivory); }
+.painel .adm-totals__grand dd { font-family: var(--serif); font-size: 1.6rem; color: var(--ivory); }
+.painel .adm-dl { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+.painel .adm-dl + .adm-dl { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.painel .adm-dl dt { font-size: 11px; color: var(--muted); }
+.painel .adm-timeline { margin-left: 0.4rem; padding-left: 1.5rem; border-left: 1px solid var(--line-strong); }
+.painel .adm-timeline li { position: relative; }
+.painel .adm-timeline li + li { margin-top: 1rem; }
+.painel .adm-timeline li::before { content: ''; position: absolute; left: calc(-1.5rem - 4.5px); top: 0.45rem; width: 8px; height: 8px; border-radius: 999px; background: var(--gold); }
+.painel .adm-contact > * + * { margin-top: 0.25rem; }
+.painel .adm-contact .adm-h2 { margin-bottom: 0.75rem; }
+
+/* 11. LOGIN E 404 ---------------------------------------------------- */
+.painel .adm-login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; background: radial-gradient(ellipse at 50% 0%, rgba(198, 161, 91, 0.15), transparent 60%); }
+.painel .adm-login > .adm-eyebrow { margin: 2rem 0 2.5rem; }
+.painel .adm-login__form { width: 100%; max-width: 22rem; }
+.painel .adm-login__form > * + * { margin-top: 1.25rem; }
+.painel .adm-notfound { padding: 4rem 0; text-align: center; }
+.painel .adm-notfound > * + * { margin-top: 1rem; }
+
+/* 12. RESPONSIVIDADE ------------------------------------------------- */
+@media (min-width: 640px) {
+  .painel .adm-content { padding: 2rem 2rem 3rem; }
+  .painel .adm-savebar { margin-left: -2rem; margin-right: -2rem; padding-left: 2rem; padding-right: 2rem; }
+  .painel .adm-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .painel .adm-stats { grid-template-columns: repeat(2, 1fr); }
+  .painel .adm-stats--3 { grid-template-columns: repeat(3, 1fr); }
+  .painel .adm-images { grid-template-columns: repeat(3, 1fr); }
+  .painel .adm-dl { grid-template-columns: 1fr 1fr; }
+  .painel .adm-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .painel .adm-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .painel .adm-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .painel .adm-grid--cat { grid-template-columns: 1fr 1fr 100px; }
+}
+@media (min-width: 1024px) {
+  .painel .adm-layout { display: flex; }
+  .painel .adm-mobilebar, .painel .adm-mobilemenu { display: none; }
+  .painel .adm-sidebar { position: sticky; top: 0; height: 100vh; width: 16rem; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--panel); }
+  .painel .adm-content { flex: 1; padding: 3rem; }
+  .painel .adm-savebar { margin-left: -3rem; margin-right: -3rem; padding-left: 3rem; padding-right: 3rem; }
+  .painel .adm-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .painel .adm-images { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1280px) {
+  .painel .adm-stats { grid-template-columns: repeat(4, 1fr); }
+  .painel .adm-stats--3 { grid-template-columns: repeat(3, 1fr); }
+  .painel .adm-split { grid-template-columns: 1.4fr 1fr; }
+}
